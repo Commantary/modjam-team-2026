@@ -27,15 +27,20 @@ jobs:
         key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
         restore-keys: |
           ${{ runner.os }}-gradle-
-    
+
     - name: Grant Execute Permission for Gradlew
       run: chmod +x gradlew
-    
+
+    - name: Setup Hytale CI Environment
+      run: |
+        mkdir -p ~/.local/share/Hytale/install/release/package/game/latest/Server
+        cp ci/HytaleServer-stub.jar ~/.local/share/Hytale/install/release/package/game/latest/Server/HytaleServer.jar
+
     - name: Build with Gradle
-      run: ./gradlew shadowJar
-    
+      run: ./gradlew shadowJar -Pci_mode=true
+
     - name: Run Tests
-      run: ./gradlew test
+      run: ./gradlew test -Pci_mode=true
     
     - name: Upload Artifact
       uses: actions/upload-artifact@v4
@@ -60,10 +65,15 @@ jobs:
     
     - name: Grant Execute Permission for Gradlew
       run: chmod +x gradlew
-    
+
+    - name: Setup Hytale CI Environment
+      run: |
+        mkdir -p ~/.local/share/Hytale/install/release/package/game/latest/Server
+        cp ci/HytaleServer-stub.jar ~/.local/share/Hytale/install/release/package/game/latest/Server/HytaleServer.jar
+
     - name: Build with Gradle
-      run: ./gradlew shadowJar
-    
+      run: ./gradlew shadowJar -Pci_mode=true
+
     - name: Create Release
       uses: softprops/action-gh-release@v1
       with:
